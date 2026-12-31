@@ -50,7 +50,8 @@ public class LiftsActivity extends SimpleListActivity implements LocationListene
     private ResponseReceiver receiver;
     private Animation animRotate;
     private IntentFilter filter;
-    private boolean hasNetworkAccess;
+    //!!!set to true
+    private boolean hasNetworkAccess = true;
 
     Runnable runnable = new Runnable()
     {
@@ -158,7 +159,8 @@ public class LiftsActivity extends SimpleListActivity implements LocationListene
         filter = new IntentFilter(ResponseReceiver.ACTION_RESP);
         filter.addCategory(Intent.CATEGORY_DEFAULT);
         registerReceiver(receiver, filter);
-        Helper.getInstance().mHUDConnectivityManager.register(this);
+        //This is not implemented yet
+        //Helper.getInstance().mHUDConnectivityManager.register(this);
     }
 
     public void SetContent() {
@@ -278,7 +280,8 @@ public class LiftsActivity extends SimpleListActivity implements LocationListene
     public void onPause() {
         super.onPause();
         unregisterReceiver(receiver);
-        Helper.getInstance().mHUDConnectivityManager.unregister(this);
+        //This is not implemented yet
+        //Helper.getInstance().mHUDConnectivityManager.unregister(this);
         handler.removeCallbacks(runnable);
     }
 
