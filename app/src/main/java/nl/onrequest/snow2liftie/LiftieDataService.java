@@ -71,7 +71,7 @@ public class LiftieDataService extends IntentService {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            result = "";
+            result = "NO_CONNECTION";
         }
         // processing done here….
         Intent broadcastIntent = new Intent();

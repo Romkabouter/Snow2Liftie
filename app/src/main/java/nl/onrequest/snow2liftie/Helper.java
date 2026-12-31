@@ -8,6 +8,7 @@ import android.content.SharedPreferences;
 import android.location.Location;
 import android.os.AsyncTask;
 import android.view.View;
+import android.widget.Toast;
 
 import com.reconinstruments.os.connectivity.HUDConnectivityManager;
 import com.reconinstruments.os.connectivity.http.HUDHttpRequest;
@@ -174,6 +175,10 @@ public class Helper {
 
         @Override
         protected void onPostExecute(String result) {
+            if (result.equals("")) {
+                Toast.makeText(activity, "No connection, cannot load resorts", Toast.LENGTH_LONG).show();
+                return;
+            }
             Object json;
             try {
                 json = new JSONTokener(result).nextValue();

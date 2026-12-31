@@ -19,6 +19,7 @@ import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.reconinstruments.os.connectivity.IHUDConnectivity;
 import com.reconinstruments.ui.carousel.CarouselItem;
@@ -136,6 +137,7 @@ public class LiftsActivity extends SimpleListActivity implements LocationListene
     }
 
     public static void ShowWarningNotification(String warning, Context context) {
+        Toast.makeText(context, warning, Toast.LENGTH_LONG).show();
         Notification notification = new Notification.Builder(context)
                 .setContentTitle(warning)
                 .setSmallIcon(R.drawable.warning_icon)
@@ -199,6 +201,10 @@ public class LiftsActivity extends SimpleListActivity implements LocationListene
 
     private void CreateResortsDialog() {
         CarouselItem[] resorts = Helper.getInstance().resorts;
+        if (resorts == null || resorts.length == 0) {
+            Toast.makeText(this, "No resorts available, check your connection", Toast.LENGTH_LONG).show();
+            return;
+        }
         List<CarouselItem> resorts_list = new ArrayList<CarouselItem>();
         final List<CarouselItem> finalResorts;
         Boolean found = false;
